@@ -22,26 +22,27 @@ export const AppRouter = () => {
       element: <Login />,
     },
 
+    // {
+    //   path: "/",
+    //   element: <Auth />,
+    //   children: [
     {
       path: "/",
-      element: <Auth />,
+      element: <DashboardLayout />,
       children: [
-        {
-          path: "/",
-          element: <DashboardLayout />,
-          children: [
-            { index: true, element: <Statistic /> },
-            { path: "doctors", element: <Doctors /> },
-            { path: "doctors/:id", element: <DoctorDetails /> },
-            { path: "applications", element: <Applications /> },
-            { path: "patients", element: <Patient /> },
-            { path: "admins", element: <Admin /> },
-            { path: "settings", element: <Settings /> },
-          ],
-        },
+        { index: true, element: <Statistic /> },
+        { path: "doctors", element: <Doctors /> },
+        { path: "doctors/:id", element: <DoctorDetails /> },
+        { path: "applications", element: <Applications /> },
+        { path: "patients", element: <Patient /> },
+        { path: "admins", element: <Admin /> },
+        { path: "settings", element: <Settings /> },
       ],
     },
-  ]);
+    //   ],
+    // },
+  ]
+  );
 
   return routes;
 };

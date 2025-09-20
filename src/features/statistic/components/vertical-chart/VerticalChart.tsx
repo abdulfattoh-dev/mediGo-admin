@@ -1,73 +1,68 @@
-import { memo, useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react'
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-import { Bar } from "react-chartjs-2";
+    Chart as ChartJS,
+    CategoryScale,
+    LinearScale,
+    BarElement,
+    Title,
+    Tooltip,
+    Legend,
+} from 'chart.js';
+import { Bar } from 'react-chartjs-2';
 
 ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend
+    CategoryScale,
+    LinearScale,
+    BarElement,
+    Title,
+    Tooltip,
+    Legend
 );
 
-const VerticalChart = () => {
-  const [chartData, setChartData] = useState<any>({
-    labels: [],
-    datasets: [],
-  });
-
-  useEffect(() => {
-    fetch("https://dummyjson.com/products/category/smartphones?limit=6")
-      .then((res) => res.json())
-      .then((data) => {
-        const labels = data.products.map((p: any) => p.title);
-        const prices = data.products.map((p: any) => p.price);
-        const ratings = data.products.map((p: any) => p.rating);
-
-        setChartData({
-          labels,
-          datasets: [
-            {
-              label: "Narx ($)",
-              data: prices,
-              backgroundColor: "rgba(255, 99, 132, 0.5)",
-            },
-            {
-              label: "Reyting",
-              data: ratings,
-              backgroundColor: "rgba(53, 162, 235, 0.5)",
-            },
-          ],
-        });
-      });
-  }, []);
-
-  const options = {
+export const options = {
     responsive: true,
     plugins: {
-      legend: { position: "top" as const },
-      title: { display: true, text: "📊 Smartphone Statistikasi" },
+        legend: {
+            position: 'top' as const,
+        },
+        title: {
+            display: true,
+            text: 'Chart.js Bar Chart',
+        },
     },
-  };
-
-  return (
-    <div className="w-full h-[400px] flex items-center justify-center">
-      {chartData.labels.length > 0 ? (
-        <Bar options={options} data={chartData} />
-      ) : (
-        <p className="text-gray-500">Loading chart...</p>
-      )}
-    </div>
-  );
 };
 
-export default memo(VerticalChart);
+const VerticalChart = () => {
+    const [data, setData] = useState<any>({ labels: [], datasets: [] })
+    useEffect(() => {
+        fetch("https://dummyjson.com/posts?limit=10")
+            .then((res) => res.json())
+            .then((res) => {
+                console.log(res.posts);
+
+                const labels = res.posts.map((post: any) => post.title);
+
+                setData({
+                    labels,
+                    datasets: [
+                        {
+                            label: 'Dislikes',
+                            data: res.posts.map((post: any) => post.reactions.dislikes),
+                            backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                        },
+                        {
+                            label: 'Likes',
+                            data: res.posts.map((post: any) => post.reactions.likes),
+                            backgroundColor: 'rgba(53, 162, 235, 0.5)',
+                        },
+                    ],
+                });
+            });
+    }, []);
+
+    return (
+        <Bar options={options} data={data} />
+    )
+}
+
+export default React.memo(VerticalChart)
